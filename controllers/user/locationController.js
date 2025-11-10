@@ -1,4 +1,4 @@
-import Location from "../../models/locationModel.js";
+import Location from "../../models/locationmodel.js";
 
 export const saveLocation = async (req, res) => {
   try {
