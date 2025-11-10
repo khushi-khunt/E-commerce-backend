@@ -1,4 +1,4 @@
-import locationModel from "../../models/locationModel.js";
+import Location from "../../models/locationModel.js";
 
 export const saveLocation = async (req, res) => {
   try {
@@ -8,7 +8,7 @@ export const saveLocation = async (req, res) => {
       return res.status(400).json({ message: "All fields are required" });
     }
     // Save location in DB
-    const location = await locationModel.create({
+    const location = await Location.create({
       userId,
       address,
       zipCode,
@@ -24,7 +24,7 @@ export const saveLocation = async (req, res) => {
 
 export const getAllLocations = async (req, res) => {
   try {
-    const locations = await locationModel
+    const locations = await Location
       .find()
       .populate("userId", "name email")
       .sort({ createdAt: -1 });
